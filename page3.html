@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 3</title>
+    <link rel="stylesheet" href="page3.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Noto+Sans+JP:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Background gradient -->
+        <div class="background-gradient"></div>
+        
+        <!-- Clouds -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        
+        <!-- Sparkle effects -->
+        <div class="sparkle sparkle-1"></div>
+        <div class="sparkle sparkle-2"></div>
+        <div class="sparkle sparkle-3"></div>
+        <div class="sparkle sparkle-4"></div>
+        <div class="sparkle sparkle-5"></div>
+        
+        <!-- Glass fragments (z-index thấp hơn hộp quà) -->
+        <div class="glass-fragment glass-1">
+            <div class="glass-reflection"></div>
+        </div>
+        <div class="glass-fragment glass-2">
+            <div class="glass-reflection"></div>
+        </div>
+        
+        <!-- Curved Title Above Gifts -->
+        <div class="curved-title-container">
+            <svg class="curved-title-svg" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#ff8c42;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff6b35;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff8c42;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path id="curve" d="M 50,150 Q 400,50 750,150" fill="none" stroke="none"/>
+                <text class="curved-text" fill="url(#orangeGradient)">
+                    <textPath href="#curve" startOffset="50%" text-anchor="middle" dominant-baseline="middle">
+                        ULIS JAPANESE CLUB
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+        
+        <!-- Gift boxes container -->
+        <div class="gifts-container">
+            <div class="gift-box gift-1" data-page="page4.html">
+                <div class="gift-lid"></div>
+                <div class="gift-bow">🎀</div>
+                <div class="gift-sparkles"></div>
+                <img src="ngố 1.png" alt="Ngố 1" class="gift-character">
+            </div>
+            <div class="gift-box gift-2" data-page="page5.html">
+                <div class="gift-lid"></div>
+                <div class="gift-bow">🎀</div>
+                <div class="gift-sparkles"></div>
+                <img src="ngố 2.png" alt="Ngố 2" class="gift-character">
+            </div>
+            <div class="gift-box gift-3" data-page="page6.html">
+                <div class="gift-lid"></div>
+                <div class="gift-bow">🎀</div>
+                <div class="gift-sparkles"></div>
+                <img src="ngố 3.png" alt="Ngố 3" class="gift-character">
+            </div>
+            <div class="gift-box gift-4" data-page="page7.html">
+                <div class="gift-lid"></div>
+                <div class="gift-bow">🎀</div>
+                <div class="gift-sparkles"></div>
+                <img src="ngố 4.png" alt="Ngố 4" class="gift-character">
+            </div>
+        </div>
+    </div>
+    
+    <script src="page3.js"></script>
+</body>
+</html>
+

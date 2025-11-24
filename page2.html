@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            font-family: 'Noto Sans JP', 'Playfair Display', serif;
+            overflow: hidden;
+            background: #fdfbff;
+        }
+
+        .page2-scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sky-layer {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45), transparent 45%), 
+                        linear-gradient(135deg, #c7b8ff 0%, #b2c7ff 45%, #a6d7ff 70%, #b7c4ff 100%);
+            z-index: 1;
+        }
+
+        .sky-layer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent 60%);
+            mix-blend-mode: screen;
+        }
+
+        .mist {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 60% 30%, rgba(255,255,255,0.25), transparent 55%);
+            filter: blur(20px);
+            z-index: 1;
+        }
+
+        .mirror-fragment {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            opacity: 0.35;
+            z-index: 2;
+        }
+
+        .fragment-1 {
+            width: 160px;
+            height: 90px;
+            top: 12%;
+            left: 18%;
+            transform: rotate(-12deg);
+            clip-path: polygon(5% 0, 100% 0, 85% 100%, 0% 100%);
+        }
+
+        .fragment-2 {
+            width: 140px;
+            height: 70px;
+            top: 18%;
+            right: 12%;
+            transform: rotate(18deg);
+            clip-path: polygon(0 0, 95% 10%, 100% 100%, 10% 90%);
+        }
+
+        .fragment-3 {
+            width: 200px;
+            height: 100px;
+            bottom: 8%;
+            left: 10%;
+            transform: rotate(6deg);
+            clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
+        }
+
+        .floral-frame {
+            position: absolute;
+            width: 220px;
+            height: 70%;
+            border: 1px dashed rgba(255,255,255,0.15);
+            z-index: 2;
+        }
+
+        .floral-left {
+            left: 6%;
+            top: 15%;
+            border-radius: 100px 0 0 100px;
+            background: radial-gradient(circle at center, rgba(210,182,255,0.22), transparent 70%);
+        }
+
+        .floral-right {
+            right: 6%;
+            bottom: 10%;
+            border-radius: 0 100px 100px 0;
+            background: radial-gradient(circle at center, rgba(176,157,255,0.2), transparent 70%);
+        }
+
+        .card-stack {
+            position: relative;
+            width: min(600px, 85vw);
+            z-index: 4;
+        }
+
+        .card-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 30px;
+            background: #fff2eb;
+            border: 1px solid rgba(255, 211, 211, 0.4);
+            box-shadow: 0 20px 45px rgba(90, 70, 110, 0.25);
+        }
+
+        .card-layer.layer-back {
+            transform: rotate(-4deg);
+            top: -18px;
+            left: -14px;
+            width: calc(100% - 10px);
+            height: calc(100% - 12px);
+            opacity: 0.75;
+        }
+
+        .card-layer.layer-mid {
+            transform: rotate(2.5deg);
+            top: 14px;
+            left: 18px;
+            width: calc(100% - 16px);
+            height: calc(100% - 18px);
+            opacity: 0.85;
+        }
+
+        .letter-card {
+            position: relative;
+            width: 100%;
+            padding: 60px 70px;
+            background: #fff7ef;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px rgba(116, 88, 138, 0.3);
+            border: 1px solid rgba(255, 211, 211, 0.6);
+            text-align: center;
+            transform: rotate(-1.2deg);
+            overflow: hidden;
+        }
+
+        .letter-card::before,
+        .letter-card::after {
+            content: '';
+            position: absolute;
+            left: 40px;
+            right: 40px;
+            height: 18px;
+            border-top: 1px solid rgba(157, 108, 180, 0.3);
+            border-bottom: 1px solid rgba(157, 108, 180, 0.15);
+        }
+
+        .letter-card::before {
+            top: 26px;
+        }
+
+        .letter-card::after {
+            bottom: 26px;
+        }
+
+        .card-light-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.8) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: sheen 12s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sheen {
+            0% { transform: translateX(-120%); opacity: 0; }
+            30% { opacity: 0.4; }
+            60% { opacity: 0.15; }
+            100% { transform: translateX(120%); opacity: 0; }
+        }
+
+        .letter-title {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(24px, 3vw, 32px);
+            color: #7b4ea0;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .letter-body {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(17px, 2vw, 20px);
+            color: #5c4c65;
+            line-height: 1.8;
+            font-weight: 400;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .cta-area {
+            margin-top: 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            min-height: 90px;
+            padding: 10px 14px;
+        }
+
+        .cta-button {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 18px;
+            padding: 14px 34px;
+            border-radius: 36px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease,
+                        top 0.45s ease, left 0.45s ease;
+        }
+
+        .cta-button.accept {
+            color: #fff;
+            background: linear-gradient(120deg, #9770ff 0%, #c574ff 50%, #ff94ca 100%);
+            box-shadow: 0 12px 26px rgba(141, 102, 191, 0.4);
+        }
+
+        .cta-button.accept:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 18px 30px rgba(141, 102, 191, 0.45);
+        }
+
+        .cta-button.accept:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 8px 18px rgba(141, 102, 191, 0.35);
+        }
+
+        .cta-button.deny {
+            color: #7d6998;
+            background: linear-gradient(120deg, rgba(248, 244, 255, 0.95), rgba(233, 223, 255, 0.85));
+            border: 1px solid rgba(159, 133, 198, 0.3);
+            box-shadow: 0 6px 12px rgba(108, 87, 132, 0.15);
+        }
+
+        .cta-button.deny:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(108, 87, 132, 0.2);
+        }
+
+        .cta-button.deny.is-floating {
+            position: fixed;
+            z-index: 12;
+            pointer-events: auto;
+        }
+
+        .cta-note {
+            font-size: clamp(15px, 1.8vw, 18px);
+            color: rgba(92, 76, 101, 0.75);
+            font-style: normal;
+            display: block;
+            text-align: center;
+            white-space: nowrap;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .petals {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .petal {
+            position: absolute;
+            width: 16px;
+            height: 10px;
+            background: radial-gradient(circle at 30% 30%, #ffd4ec, #f7a7d2);
+            border-radius: 60% 40% 60% 40%;
+            opacity: 0.6;
+            animation: petalFall 18s linear infinite;
+        }
+
+        .petal:nth-child(2) { animation-delay: 3s; left: 20%; }
+        .petal:nth-child(3) { animation-delay: 6s; left: 60%; width: 12px; height: 8px; }
+        .petal:nth-child(4) { animation-delay: 9s; left: 80%; }
+        .petal:nth-child(5) { animation-delay: 12s; left: 40%; width: 18px; height: 12px; }
+
+        @keyframes petalFall {
+            0% { transform: translate(0, -10vh) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.4; }
+            50% { transform: translate(-20px, 40vh) rotate(90deg) scale(1); opacity: 0.6; }
+            100% { transform: translate(30px, 110vh) rotate(200deg) scale(0.9); opacity: 0; }
+        }
+
+        .corner-botanical {
+            position: absolute;
+            width: 450px;
+            height: 400px;
+            pointer-events: none;
+            z-index: 2;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.85;
+            mix-blend-mode: multiply;
+            filter: contrast(1.1) brightness(0.95);
+        }
+
+        .corner-flower {
+            position: absolute;
+            font-size: 80px;
+            pointer-events: none;
+            z-index: 3;
+            animation: rotateFlower 8s linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .corner-flower.flower-bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .corner-flower.flower-top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        @keyframes rotateFlower {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .corner-bottom-left {
+            bottom: 0;
+            left: 0;
+            transform: translate(-15%, 8%) rotate(-2deg) scaleX(-1);
+            background-image: url('Gemini_Generated_Image_zcgr4gzcgr4gzcgr.png');
+        }
+
+        .corner-top-right {
+            top: 0;
+            right: 0;
+            transform: translate(15%, -10%) rotate(4deg);
+            background-image: url('Gemini_Generated_Image_zcgr4gzcgr4gzcgr.png');
+        }
+
+        @media (max-width: 640px) {
+            .card-layer.layer-back,
+            .card-layer.layer-mid {
+                display: none;
+            }
+
+            .letter-card {
+                padding: 40px 36px;
+                transform: rotate(0deg);
+            }
+
+            .letter-card::before,
+            .letter-card::after {
+                left: 24px;
+                right: 24px;
+            }
+
+            .fragment-1,
+            .fragment-2,
+            .fragment-3,
+            .floral-frame,
+            .corner-botanical {
+                opacity: 0.15;
+            }
+
+            .corner-botanical {
+                width: 280px;
+                height: 250px;
+            }
+
+            .corner-flower {
+                font-size: 50px;
+            }
+
+            .corner-flower.flower-bottom-left {
+                bottom: 10px;
+                left: 10px;
+            }
+
+            .corner-flower.flower-top-right {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page2-scene">
+        <div class="sky-layer"></div>
+        <div class="mist"></div>
+        <div class="mirror-fragment fragment-1"></div>
+        <div class="mirror-fragment fragment-2"></div>
+        <div class="mirror-fragment fragment-3"></div>
+        <div class="floral-frame floral-left"></div>
+        <div class="floral-frame floral-right"></div>
+
+        <div class="petals">
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+        </div>
+
+        <div class="corner-botanical corner-bottom-left"></div>
+        <div class="corner-botanical corner-top-right"></div>
+        
+        <span class="corner-flower flower-bottom-left">💮</span>
+        <span class="corner-flower flower-top-right">🌸</span>
+
+        <div class="card-stack">
+            <div class="card-layer layer-back"></div>
+            <div class="card-layer layer-mid"></div>
+            <div class="letter-card">
+                <div class="card-light-sheen"></div>
+                <h1 class="letter-title">Tâm tình nhân dịp kỉ niệm</h1>
+                <p class="letter-body">
+                    Nhân dịp sinh nhật CLB Tiếng Nhật UJC tròn 15 tuổi, CLB xin được gửi đến các anh chị một chút món quà nho nhỏ…
+                </p>
+                <div class="cta-area">
+                    <div class="cta-buttons">
+                        <button type="button" class="cta-button deny">Không nhận</button>
+                        <button type="button" class="cta-button accept">Oki do</button>
+                    </div>
+                    <span class="cta-note">Mong anh chị đón nhận , khum từ chối được đâu hì ⸜(｡˃ ᵕ ˂ )⸝♡</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const acceptBtn = document.querySelector('.cta-button.accept');
+            const denyBtn = document.querySelector('.cta-button.deny');
+
+            acceptBtn.addEventListener('click', () => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '0';
+                setTimeout(() => {
+                    window.location.href = 'page3.html';
+                }, 400);
+            });
+
+            const corners = [
+                { top: 40, left: 40 },
+                { top: 40, right: 40 },
+                { bottom: 40, left: 40 },
+                { bottom: 40, right: 40 }
+            ];
+            let lastCorner = -1;
+
+            const moveDenyButton = () => {
+                denyBtn.classList.add('is-floating');
+                let nextCorner;
+                do {
+                    nextCorner = Math.floor(Math.random() * corners.length);
+                } while (nextCorner === lastCorner);
+                lastCorner = nextCorner;
+
+                const corner = corners[nextCorner];
+                denyBtn.style.top = corner.top !== undefined ? `${corner.top}px` : 'auto';
+                denyBtn.style.bottom = corner.bottom !== undefined ? `${corner.bottom}px` : 'auto';
+                denyBtn.style.left = corner.left !== undefined ? `${corner.left}px` : 'auto';
+                denyBtn.style.right = corner.right !== undefined ? `${corner.right}px` : 'auto';
+            };
+
+            denyBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                moveDenyButton();
+            });
+
+            denyBtn.addEventListener('mouseenter', () => {
+                if (denyBtn.classList.contains('is-floating')) {
+                    moveDenyButton();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
